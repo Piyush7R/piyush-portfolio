@@ -45,13 +45,30 @@ nav {
 
 /* HERO */
 .hero-wrap { max-width: 1280px; margin: 0 auto; padding: 0 4rem; position: relative; z-index: 1; }
-.hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 7rem 0 4rem; gap: 4rem; }
+.hero {
+  min-height: 100vh;
+  display: flex;                 /* FIXED */
+  align-items: center;
+  justify-content: space-between;
+  padding: 7rem 0 4rem;
+  gap: 3rem;
+  flex-wrap: wrap;              /* RESPONSIVE FIX */
+}
 .hero-status { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; background: rgba(0,206,201,0.08); border: 1px solid rgba(0,206,201,0.2); padding: 0.38rem 0.9rem; border-radius: 100px; margin-bottom: 1.75rem; opacity: 0; animation: fadeUp 0.7s 0.1s ease forwards; }
 .sdot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
 .hero-greeting { font-family: 'DM Mono', monospace; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; opacity: 0; animation: fadeUp 0.7s 0.2s ease forwards; }
 .hero-name { font-size: clamp(3rem, 6vw, 5.8rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.7s 0.3s ease forwards; }
 .hero-name .italic { color: var(--accent2); font-style: italic; font-family: 'Lora', serif; font-weight: 500; }
-.typed-wrap { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.75rem; min-height: 1.8rem; display: flex; align-items: center; gap: 0.5rem; opacity: 0; animation: fadeUp 0.7s 0.45s ease forwards; }
+.typed-wrap {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+  min-height: 2.2rem;   /* FIXED */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: visible;    /* FIXED */
+}
 .typed-prefix { color: var(--accent2); font-family: 'DM Mono', monospace; font-size: 0.85rem; }
 .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); animation: blink 0.8s infinite; vertical-align: text-bottom; margin-left: 1px; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
@@ -66,7 +83,7 @@ nav {
 .btn-o:hover { color: var(--text); background: var(--bg3); border-color: var(--accent); transform: translateY(-2px); }
 
 /* HERO CARD */
-.hero-right { opacity: 0; animation: scaleIn 0.9s 0.75s ease forwards; position: relative; }
+.hero-right { max-width: 380px; width: 100%;opacity: 0; animation: scaleIn 0.9s 0.75s ease forwards; position: relative; }
 @keyframes scaleIn { from{opacity:0;transform:scale(0.94)} to{opacity:1;transform:scale(1)} }
 .pcard { background: var(--card); border: 1px solid var(--border2); border-radius: 22px; padding: 2rem; position: relative; overflow: hidden; }
 .pcard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent3), var(--green)); }
@@ -261,11 +278,11 @@ footer { border-top: 1px solid var(--border); padding: 1.75rem 4rem; z-index: 1;
       <span id="ttext"></span><span class="cursor"></span>
     </div>
     <p class="hero-bio">
-      B.Tech CSE student at <strong>SRMIST Chennai</strong> with a <strong>9.91 CGPA</strong>.
-      I build full-stack products people love and train ML models that actually work in production —
-      from <em>satellite imagery analysis</em> to <em>fintech fraud pipelines</em>.
-      <strong>NPTEL Top 1% nationwide</strong> in Machine Learning.
-    </p>
+  B.Tech CSE student at <strong>SRMIST Chennai</strong> with a <strong>9.91 CGPA</strong>.
+  I build <strong>scalable full-stack applications and backend systems</strong> with real-world deployment experience,
+  integrating <em>machine learning solutions</em> for impactful use cases.
+  <strong>NPTEL Top 1% nationwide</strong> in Machine Learning.
+</p>
     <div class="hero-btns">
       <a href="mailto:piyushraj866@gmail.com" class="btn btn-p">✉ Get in touch</a>
       <a href="https://github.com/Piyush7R" target="_blank" class="btn btn-o">GitHub →</a>
