@@ -101,7 +101,12 @@ nav {
 .fbadge { position: absolute; background: var(--card2); border: 1px solid var(--border2); border-radius: 9px; padding: 0.55rem 0.85rem; font-size: 0.68rem; font-family: 'DM Mono', monospace; color: var(--muted); white-space: nowrap; animation: floatY 4s ease-in-out infinite; }
 .fbadge span { color: var(--green); margin-right: 0.3rem; }
 .fb1 { top: -1.3rem; right: 1.5rem; }
-.fb2 { bottom: 2.5rem; left: -2.5rem; animation-delay: 1.8s; }
+.fb2 {
+  position: static;     /* KEY FIX */
+  margin-top: 1rem;
+  display: inline-block;
+  animation: none;      /* optional (cleaner look) */
+}
 @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
 
 /* SECTION BASE */
